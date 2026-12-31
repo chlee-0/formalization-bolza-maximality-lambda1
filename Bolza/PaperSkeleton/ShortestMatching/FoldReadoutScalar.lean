@@ -3,18 +3,18 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutDistance
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutDistance
 
 /-! The two clauses on minimal cuffs, with the same offsets and distances as `Admissible`. -/
 
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutScalar
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutScalar
 
 open Theta
 open KYGlobal.ShortestMatchingFoldFormula (foldSign foldSign_spec)
-open AC0070FoldReadoutDistance (halfLength distance distance_reverse seamLength_eq_distance
+open FoldReadoutDistance (halfLength distance distance_reverse seamLength_eq_distance
   mirror_distance mirror_halfLength)
 open DevelopedFoldCosts (seamLength)
 open scoped BigOperators
@@ -93,4 +93,4 @@ theorem FoldClauses.mirror (p : Point) (hp : FoldClauses p) : FoldClauses p.mirr
     simpa only [mirror_halfLength, mirror_distance, neg_inj] using hpairs i j hij
   · simpa only [mirror_halfLength, mirror_distance] using hcycle
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutScalar
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutScalar

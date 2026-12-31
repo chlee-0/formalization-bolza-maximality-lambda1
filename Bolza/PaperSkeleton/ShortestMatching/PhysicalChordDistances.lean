@@ -17,7 +17,7 @@ the incoming coordinate on the second cuff. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordDistances
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordDistances
 
 open Set Real
 open scoped UpperHalfPlane
@@ -143,4 +143,4 @@ theorem cosh_cyclic_seam (H : RightAngledHexagon) (i : Fin 3) :
   change cosh (H.length (cuffIndex i + 1)) * _ = _
   linear_combination -h
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordDistances
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordDistances

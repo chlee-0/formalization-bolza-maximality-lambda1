@@ -3,8 +3,8 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordLift
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSewn
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordLift
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSewn
 import Bolza.PaperSkeleton.ShortestMatching.PantChord
 import Bolza.PeakTriple.SpokeDevelop
 import Mathlib.Tactic.FinCases
@@ -22,7 +22,7 @@ of the specified developed line through the two chosen folds.
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChord
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChord
 
 open Set Model Theta
 open scoped UpperHalfPlane
@@ -89,7 +89,7 @@ are folds of the same marked matching. Its quotient trace meets each
 incident slit only at its selected fold. -/
 theorem exists_marked_branch_chord_of_upstream {X : GenusTwo} {h : Hyperelliptic X}
     {l : Lengths} {t : Triple} {ends : Fin 3 × Fin 2 ≃ ↥(fixedPoints h)}
-    (S : AC0070PhysicalChordClearance.StrictSpokeScore) (slits : Slits h ends)
+    (S : PhysicalChordClearance.StrictSpokeScore) (slits : Slits h ends)
     (E : @IsometryEquiv X.val.carrier (closedDoubleFamily l t).val.carrier
       (intrinsicPseudoMetric X.val) (intrinsicPseudoMetric (closedDoubleFamily l t).val))
     (Q : Space h ≃ₜ Space (thetaHyperelliptic l t))
@@ -130,9 +130,9 @@ theorem exists_marked_branch_chord_of_upstream {X : GenusTwo} {h : Hyperelliptic
           pantMap l t (right (thetaHexagon l) z)) := by
   let H := thetaHexagon l
   let R := reflect (H.line (seamIndex i))
-  obtain ⟨M, hM₀, hM₁⟩ := AC0070PhysicalChordLift.exists_aligned_marked_lift E Q hSquare i
+  obtain ⟨M, hM₀, hM₁⟩ := PhysicalChordLift.exists_aligned_marked_lift E Q hSquare i
   obtain ⟨s, c, _, _, hc, hclear, hlegs⟩ :=
-    AC0070PhysicalChordSewn.exists_sewn_path_of_upstream S H i p q hp hq F hF hL h₀ h₁ hw hline
+    PhysicalChordSewn.exists_sewn_path_of_upstream S H i p q hp hq F hF hL h₀ h₁ hw hline
   let g := @IsometryEquiv.toEquiv X.val.carrier (closedDoubleFamily l t).val.carrier
     (intrinsicPseudoMetric X.val) (intrinsicPseudoMetric (closedDoubleFamily l t).val) E
   have hlabel (j : Fin 3) (r : ℝ) (hr : ((2 * r : ℝ) : AddCircle (period H j)) =
@@ -222,4 +222,4 @@ theorem exists_marked_branch_chord_of_upstream {X : GenusTwo} {h : Hyperelliptic
   exact ⟨M, e, f, B, ho, ha, rfl, ⟨⟨G, M.isometry.comp hF, hg₀, hg₁, fun _ => rfl⟩⟩,
     by rw [hB]; exact hcut, by rw [hB]; exact hcutEnd, hM₀, hM₁⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChord
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChord

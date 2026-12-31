@@ -3,9 +3,9 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadout
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutRegion
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordBothBanks
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadout
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutRegion
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordBothBanks
 import Bolza.PaperSkeleton.ShortestMatching.DevelopedSeam
 import Bolza.PaperSkeleton.KYGlobal.SeparatingFoldFormula
 import Batteries.Tactic.OpenPrivate
@@ -36,7 +36,7 @@ theorem exists_admissible_closed_double (X : GenusTwo)
     ∃ p : Point, KYGlobal.ShortestMatching.Admissible p ∧
       Isometric X.val (closedDoubleFamily p.lengths (twist p)).val := by
   obtain ⟨_, _, slits, p, _, _, _, hl, horder, hwindow, hsign, hratios, hfold, ⟨M⟩⟩ :=
-    AC0070FoldReadout.exists_marked_fold_window X hlevel
+    FoldReadout.exists_marked_fold_window X hlevel
   rcases p with ⟨l, u⟩
   change l = slitLengths slits at hl
   subst l
@@ -60,7 +60,7 @@ theorem exists_admissible_closed_double (X : GenusTwo)
       _ = (thetaHexagon (slitLengths slits)).length (cuffIndex j) / 2 := by rw [ha]; ring
   have hsep (i : Fin 3) : sepTest p i := by
     apply KYGlobal.SeparatingFoldFormula.sepTest_of_cyclic_fold_bound p i
-    have htest := AC0070PhysicalChordBothBanks.separating_test_both_banks_of_upstream
+    have htest := PhysicalChordBothBanks.separating_test_both_banks_of_upstream
       DevelopedSeam.affineScore_lt_zero_on_open_spoke
       DevelopedSeam.exists_spoke_crossing_seam_side DevelopedSeam.exists_arclength_line
       slits M.iso M.quotient M.conjugates M.square M.trace hlevel i (r i) (r (i + 1))
@@ -79,7 +79,7 @@ theorem exists_admissible_closed_double (X : GenusTwo)
     refine ⟨?_, hhigh.trans (by norm_num)⟩
     rw [show (2.73 : ℝ) = 273 / 100 by norm_num]
     exact hlow
-  refine ⟨p, (AC0070FoldReadoutRegion.admissible_iff p).mpr
+  refine ⟨p, (FoldReadoutRegion.admissible_iff p).mpr
     ⟨horder, hbound, hsign, hratios, ?_, hfold⟩, ?_⟩
   · intro i
     exact hsep i

@@ -17,7 +17,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutIsometry
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutIsometry
 
 open Set Model Theta
 open BersDraft.HyperellipticQuotientThetaSwapModel
@@ -142,4 +142,4 @@ theorem exists_marked_signed_permutation (l : Lengths) (t : Triple)
       obtain ⟨x, rfl⟩ := G.surjective y
       exact ⟨x, (hmem x).mpr hy, rfl⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutIsometry
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutIsometry

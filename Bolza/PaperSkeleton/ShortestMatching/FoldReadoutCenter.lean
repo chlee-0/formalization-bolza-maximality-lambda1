@@ -11,7 +11,7 @@ import Mathlib.Tactic.FieldSimp
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutCenter
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutCenter
 
 open Theta
 open HyperbolicPants.Gluing (cuffIndex)
@@ -47,4 +47,4 @@ theorem twist_eq_double (l : Lengths) (r : Triple) :
   change l.val i * (2 * r i / l.val i) = 2 * r i
   rw [mul_comm, div_mul_cancel₀ _ (l.property i).ne']
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutCenter
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutCenter

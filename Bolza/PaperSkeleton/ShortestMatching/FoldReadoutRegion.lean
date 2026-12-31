@@ -4,18 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
 import Bolza.PaperSkeleton.KYGlobal.ShortestMatching
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutScalar
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutScalar
 
 /-! Identify the scalar fold clauses with the ones in the existing compact region. -/
 
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutRegion
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutRegion
 
 open Theta
 open KYGlobal.ShortestMatching (Admissible)
-open AC0070FoldReadoutScalar (FoldClauses)
+open FoldReadoutScalar (FoldClauses)
 open scoped BigOperators
 
 /-- This is a definitional readout of the existing region, including its separate
@@ -32,4 +32,4 @@ theorem admissible_iff (p : Point) :
         Real.cosh (p.lengths.val i / 2 * p.ratios i) ^ 2) ∧ FoldClauses p :=
   Iff.rfl
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutRegion
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutRegion

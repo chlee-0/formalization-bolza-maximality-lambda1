@@ -16,7 +16,7 @@ complementary fold lifts in the same seam development as the chord. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSlit
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSlit
 
 open Set Model Theta
 open scoped UpperHalfPlane
@@ -184,4 +184,4 @@ theorem exists_oriented_slit_edge_of_marked_incoming_axis {X : GenusTwo} {h : Hy
     refine ⟨_, PeakTriple.SpokeDevelop.castArc (reverseBranchArc α) h rfl, reverseBranchArc_range α, ?_⟩
     exact ⟨⟨E.line, E.unit_speed, E.start, E.finish, E.projects⟩⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSlit
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSlit

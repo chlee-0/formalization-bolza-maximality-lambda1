@@ -11,7 +11,7 @@ The three cosh inputs refer to the same lifted points as the word. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordWord
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordWord
 
 open Set Model
 open BersDraft.Hyperelliptic BersDraft.HyperellipticQuotientBasic
@@ -49,4 +49,4 @@ theorem separating_test_7537_of_developed_chord {X : GenusTwo} {h : Hyperellipti
     (Real.sinh_pos_iff.mpr hj).ne' (Real.sinh_sq ai) (Real.sinh_sq aj)
     hr hbo hoa hba htrace hcut
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordWord
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordWord

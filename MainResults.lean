@@ -17,14 +17,20 @@ def bolza : Model.Surface := Reference.surface KYGlobal.MarkedWitness.witness
 
 /-- Among closed genus-two hyperbolic surfaces in the quotient model, the
 Bolza surface maximizes the first positive Laplace eigenvalue.
-Equality holds exactly up to isometry. -/
+Equality holds exactly up to isometry.
+
+`Model.lambda1_isLeast` shows that `lambda1` is the least positive eigenvalue
+with a smooth eigenfunction. -/
 theorem genusTwoMaximality :
     ∀ Y : GenusTwo, lambda1 Y.val ≤ lambda1 bolza ∧
       (lambda1 Y.val = lambda1 bolza ↔ Isometric Y.val bolza) :=
   KYGlobal.GenusTwoMaximality.maximality
 
 /-- The Bolza surface maximizes the first positive Laplace eigenvalue across
-all genera in the quotient model. Equality holds exactly up to isometry. -/
+all genera in the quotient model. Equality holds exactly up to isometry.
+
+`Model.exists_isometric_surface` shows that each closed oriented hyperbolic
+surface is isometric to a surface in the quotient model. -/
 theorem allGenusMaximality (X : Surface) :
     lambda1 X ≤ lambda1 bolza ∧
       (lambda1 X = lambda1 bolza ↔ Isometric X bolza) :=

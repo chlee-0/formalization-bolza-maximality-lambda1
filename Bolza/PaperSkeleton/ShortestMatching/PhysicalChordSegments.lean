@@ -13,7 +13,7 @@ is the one supplied by the developed seam. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSegments
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSegments
 
 open Set
 open scoped UpperHalfPlane
@@ -61,4 +61,4 @@ theorem subsegments_of_seam_contact (H : RightAngledHexagon) (i : Fin 3)
     rw [hsw, hwR, h₁', reflect_involutive _ q.val] at h
     exact spoke_subset_region H hwH q.property h
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSegments
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSegments

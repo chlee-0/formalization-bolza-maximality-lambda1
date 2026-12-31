@@ -3,7 +3,7 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSegments
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSegments
 import Bolza.ThetaFamily.DoubleDecomposition.PantsInterior
 import Bolza.ThetaFamily.DoubleCuffs
 import Mathlib.Tactic.FinCases
@@ -12,7 +12,7 @@ import Mathlib.Tactic.Positivity
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordClearance
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordClearance
 
 open Set
 open scoped UpperHalfPlane
@@ -25,7 +25,7 @@ open ThetaFamily.CuffCircle ThetaFamily.DoubleCuffCoverage ThetaFamily.DoubleCuf
 open ThetaFamily.DoubleAtlasGeometry (not_mem_side_of_strict)
 open ThinPartFanMeasure (spoke)
 open ThinPartNativeHalfspaces (coordinates)
-open AC0070PhysicalChordSegments (mem_spoke_iff_mem_interval)
+open PhysicalChordSegments (mem_spoke_iff_mem_interval)
 
 /-- The upstream strict-side theorem on a developed open spoke. -/
 def StrictSpokeScore : Prop :=
@@ -189,4 +189,4 @@ theorem first_leg_off_other_seams_of_upstream (S : StrictSpokeScore)
   exact not_mem_side_of_strict H (strict_form S _ (mem_iInter.mp h₀ _) hwk.le (Or.inr hwk) hl
     (fun h => hv.ne (hF.injective h).symm) (fun h => he (hF.injective h)))
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordClearance
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordClearance

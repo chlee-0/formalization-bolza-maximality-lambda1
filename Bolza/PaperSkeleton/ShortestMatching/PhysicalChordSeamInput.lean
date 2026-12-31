@@ -3,7 +3,7 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSewn
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSewn
 
 /-! Adapter for the exact crossing and arclength declarations.
 They are parameters on the original base. -/
@@ -11,7 +11,7 @@ They are parameters on the original base. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeamInput
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeamInput
 
 open Set
 open scoped UpperHalfPlane
@@ -21,8 +21,8 @@ open ThetaFamily.CuffCircle ThetaFamily.DoubleCuffCoverage ThetaFamily.DoubleCuf
 open ThetaFamily.Reflection (reflect)
 open ThetaFamily.ReflectionNormal (coord_reflect)
 open ThinPartFanMeasure (spoke)
-open AC0070PhysicalChordClearance (StrictSpokeScore)
-open AC0070PhysicalChordSewn (exists_sewn_path_of_upstream)
+open PhysicalChordClearance (StrictSpokeScore)
+open PhysicalChordSewn (exists_sewn_path_of_upstream)
 
 /-- The statement of DevelopedSeam.exists_spoke_crossing_seam_side. -/
 def SeamCrossing : Prop :=
@@ -85,4 +85,4 @@ theorem exists_sewn_developed_chord_of_upstream (S : StrictSpokeScore)
     exists_sewn_path_of_upstream S H i p q hp hq F hF hL h₀ h₁ hw hspoke
   exact ⟨F, s, c, hF, h₀, h₁, hL, hs, hsw.symm ▸ hw, hc, hclear, hlegs⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeamInput
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeamInput

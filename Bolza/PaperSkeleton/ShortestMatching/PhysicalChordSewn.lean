@@ -3,13 +3,13 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordClearance
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordClearance
 import Mathlib.Tactic.FinCases
 
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSewn
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSewn
 
 open Set
 open scoped UpperHalfPlane
@@ -21,8 +21,8 @@ open ThetaFamily.ReflectionNormal (reflect_fixed reflect_involutive)
 open ThetaFamily.CuffCircle ThetaFamily.DoubleCuffCoverage ThetaFamily.DoubleCuffs
 open ThetaFamily.DoubleDecomposition.PantsInterior
 open ThinPartFanMeasure (spoke)
-open AC0070PhysicalChordClearance
-open AC0070PhysicalChordSegments (subsegments_of_seam_contact)
+open PhysicalChordClearance
+open PhysicalChordSegments (subsegments_of_seam_contact)
 
 private theorem cuff_mem (H : RightAngledHexagon) {i : Fin 3} {p : Piece H}
     (hp : p.val ∈ H.side (cuffIndex i)) :
@@ -182,4 +182,4 @@ theorem exists_sewn_path_of_upstream (S : StrictSpokeScore)
   exact ⟨s, c, hs, hsw, sewn_injective_of_upstream S H i p q hp hq F hF hL h₀
     (hsw.symm ▸ hw) c hlegs hclear, hclear, hlegs⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSewn
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSewn

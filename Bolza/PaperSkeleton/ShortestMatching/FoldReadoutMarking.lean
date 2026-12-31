@@ -3,7 +3,7 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutIsometry
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutIsometry
 import Bolza.PaperSkeleton.ShortestMatching.MatchedPants
 import Bolza.PaperSkeleton.ShortestMatching.CenteredMarkedDouble
 import Bolza.PaperSkeleton.BersDraft.HyperellipticQuotientThetaModelCuffs
@@ -17,7 +17,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutMarking
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutMarking
 
 open Set Topology Model Theta
 open BersDraft.Hyperelliptic BersDraft.HyperellipticQuotientBasic
@@ -29,7 +29,7 @@ open HyperbolicPants.Gluing (cuffIndex)
 open private exists_space_of_conj from Bolza.PaperSkeleton.BersDraft.HyperellipticQuotientSphereTransport
 open ThetaFamily.DoubleDecomposition.CuffCurve (closedDoubleCuff)
 open ThetaFamily.Symmetry.ClosedDoubleFamily (closedDoubleFamily)
-open AC0070FoldReadoutIsometry (SurfaceIso isoEquiv exists_marked_signed_permutation)
+open FoldReadoutIsometry (SurfaceIso isoEquiv exists_marked_signed_permutation)
 open MatchedPants (Slits slitLengths)
 
 variable {X : GenusTwo} {h : Hyperelliptic X}
@@ -157,4 +157,4 @@ theorem Marking.mirror {t : Triple} (M : Marking slits t) :
     ← image_image]
   exact congrArg (image (project (thetaHyperelliptic l u))) hci
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutMarking
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutMarking

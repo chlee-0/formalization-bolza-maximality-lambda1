@@ -13,7 +13,7 @@ including the case of a fold at the seam foot. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordFoldPoints
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordFoldPoints
 
 open HyperbolicPolygons.Hexagon
 open HyperbolicPants.Gluing HyperbolicPants.CuffPath
@@ -133,4 +133,4 @@ theorem outgoing_near_fold_banks (H : RightAngledHexagon) (i : Fin 3) (r : ℝ)
       (congrArg (cuffParam H i)
         ((congrArg (fun s : ℝ => (s : AddCircle (period H i))) haddr).trans hfold))⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordFoldPoints
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordFoldPoints

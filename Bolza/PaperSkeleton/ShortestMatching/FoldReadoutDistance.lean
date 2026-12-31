@@ -10,7 +10,7 @@ import Bolza.PaperSkeleton.KYGlobal.ShortestMatchingFoldFormula
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutDistance
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadoutDistance
 
 open Theta
 open DevelopedFoldCosts (seamLength)
@@ -81,4 +81,4 @@ theorem mirror_distance (p : Point) (sign : Triple) (i j : Fin 3) (e f : Bool) :
     distance p.mirror (fun k => -sign k) i j e f = distance p sign i j e f := by
   simp only [distance, mirror_halfLength, mirror_offset, fromOffsets_neg]
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutDistance
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadoutDistance

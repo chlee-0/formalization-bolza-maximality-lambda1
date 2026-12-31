@@ -3,14 +3,14 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordMirror
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeparator
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordMirror
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeparator
 
 noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordBothBanks
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordBothBanks
 
 open Set Model Theta
 open BersDraft.Hyperelliptic BersDraft.HyperellipticQuotientBasic
@@ -21,8 +21,8 @@ open ThetaFamily.DoubleDecomposition.CuffCurve (closedDoubleCuff)
 open ThetaFamily.OrbitSurface.ConcreteAtlas (thetaHexagon)
 open ThetaFamily.Symmetry.ClosedDoubleFamily (closedDoubleFamily)
 open MatchedPants (Slits slitLengths)
-open AC0070PhysicalChordClearance (StrictSpokeScore)
-open AC0070PhysicalChordSeamInput (SeamCrossing ArclengthLine)
+open PhysicalChordClearance (StrictSpokeScore)
+open PhysicalChordSeamInput (SeamCrossing ArclengthLine)
 
 /-- Compose the physical marking with a labelled model marking. The
 same original slit range maps to the same cuff label in the new model. -/
@@ -98,13 +98,13 @@ theorem separating_test_both_banks_of_upstream {X : GenusTwo} {h : Hyperelliptic
   dsimp only
   intro hxcap hycap
   by_cases hx : x ≤ 0
-  · exact AC0070PhysicalChordSeparator.separating_test_first_bank_of_upstream
+  · exact PhysicalChordSeparator.separating_test_first_bank_of_upstream
       S crossing arclength slits E Q hConj hSquare hTrace hlevel i x y hx ht₀ ht₁ hxcap hycap
   · let l := slitLengths slits
     let H := thetaHexagon l
     let u : Triple := fun j => -t j
     obtain ⟨E', Q', hConj', hSquare', hTrace'⟩ :=
-      AC0070PhysicalChordMirror.exists_reflected_marked_double l t
+      PhysicalChordMirror.exists_reflected_marked_double l t
     obtain ⟨D, P, hD, hP, hPTrace⟩ := compose_marked_double slits E Q hConj hSquare hTrace
       E' Q' hConj' hSquare' hTrace'
     have hneg (j : Fin 3) (a : ℝ)
@@ -112,10 +112,10 @@ theorem separating_test_both_banks_of_upstream {X : GenusTwo} {h : Hyperelliptic
         ((2 * -a : ℝ) : AddCircle (period H j)) = (u j : AddCircle (period H j)) := by
       change ((2 * -a : ℝ) : AddCircle (period H j)) = ((-t j : ℝ) : AddCircle (period H j))
       rw [mul_neg, AddCircle.coe_neg, AddCircle.coe_neg, ha]
-    have htest := AC0070PhysicalChordSeparator.separating_test_first_bank_of_upstream
+    have htest := PhysicalChordSeparator.separating_test_first_bank_of_upstream
       S crossing arclength slits D P hD hP hPTrace hlevel i (-x) (-y)
       (neg_nonpos.mpr (le_of_not_ge hx)) (hneg i x ht₀) (hneg (i + 1) y ht₁)
       (by simpa only [abs_neg] using hxcap) (by simpa only [abs_neg] using hycap)
     simpa only [Real.cosh_neg] using htest
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordBothBanks
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordBothBanks

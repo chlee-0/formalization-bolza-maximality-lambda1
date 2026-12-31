@@ -18,7 +18,7 @@ placements of the pieces agree along the actual seam by covering uniqueness. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordLift
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordLift
 
 open Set Filter Topology
 open scoped UpperHalfPlane MatrixGroups
@@ -179,4 +179,4 @@ theorem exists_aligned_marked_lift {X : GenusTwo} {h : Hyperelliptic X} {l : Len
     rw [← hmodel, (modelHomeomorph l t).symm_apply_apply]
   exact ⟨M.trans V, fun p => hread _ _ (hM₀ p), fun p => hread _ _ (hM₁ p)⟩
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordLift
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordLift

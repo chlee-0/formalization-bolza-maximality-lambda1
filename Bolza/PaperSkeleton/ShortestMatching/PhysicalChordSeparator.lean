@@ -3,12 +3,12 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordDistances
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordFoldPoints
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeamInput
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSlit
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordWord
-import Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChord
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordDistances
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordFoldPoints
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeamInput
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSlit
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChordWord
+import Bolza.PaperSkeleton.ShortestMatching.PhysicalChord
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 
@@ -18,7 +18,7 @@ for the case in which the outgoing fold is on the first hexagon. -/
 noncomputable section
 set_option autoImplicit false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeparator
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeparator
 
 open Set Model Theta
 open scoped UpperHalfPlane
@@ -40,10 +40,10 @@ open MatchedPants (Slits slitLengths)
 open SeamPathDistance (foldAddress)
 open PeakTriple.SpokeDevelop (Edge castArc)
 open PeakTriple.SpokeEdgeReversed (reverse_edge)
-open AC0070PhysicalChordClearance (StrictSpokeScore)
-open AC0070PhysicalChordSeamInput (SeamCrossing ArclengthLine)
-open AC0070PhysicalChordDistances
-open AC0070PhysicalChordSlit
+open PhysicalChordClearance (StrictSpokeScore)
+open PhysicalChordSeamInput (SeamCrossing ArclengthLine)
+open PhysicalChordDistances
+open PhysicalChordSlit
 
 private theorem fixed_of_edge_start {X : GenusTwo} {h : Hyperelliptic X}
     {x y : Space h} {α : BranchArc h x y} {o b : ℍ} (E : Edge α o b) :
@@ -98,8 +98,8 @@ theorem separating_test_first_bank_of_upstream {X : GenusTwo} {h : Hyperelliptic
   let ak := H.length (cuffIndex (i + 2))
   change |x| ≤ ai / 2 → |y| ≤ aj / 2 → _
   intro hxcap hycap
-  obtain ⟨v, hv, hpFold⟩ := (AC0070PhysicalChordFoldPoints.outgoing_near_fold_banks H i x hxcap).1 hx
-  obtain ⟨u, far, hqFold, _⟩ := AC0070PhysicalChordFoldPoints.exists_incoming_fold_pair H j y hycap
+  obtain ⟨v, hv, hpFold⟩ := (PhysicalChordFoldPoints.outgoing_near_fold_banks H i x hxcap).1 hx
+  obtain ⟨u, far, hqFold, _⟩ := PhysicalChordFoldPoints.exists_incoming_fold_pair H j y hycap
   let p := half H i v
   let q := half H j u
   let z := half H j (unitInterval.symm u)
@@ -107,17 +107,17 @@ theorem separating_test_first_bank_of_upstream {X : GenusTwo} {h : Hyperelliptic
   obtain ⟨w, hw, hline, _⟩ := crossing H i p q
   obtain ⟨F, hF, h₀, h₁, _⟩ := arclength p.val (R q.val)
   have hL : 0 < dist p.val (R q.val) :=
-    dist_pos.mpr (AC0070PhysicalChordSeamInput.reflected_cuff_endpoint_ne H i p q
+    dist_pos.mpr (PhysicalChordSeamInput.reflected_cuff_endpoint_ne H i p q
       (half_mem_side H i v) (half_mem_side H j u))
   obtain ⟨M, _, k, β, _, hβk, _, ⟨D⟩, _, hcross, hM₀, hM₁⟩ :=
-    AC0070PhysicalChord.exists_marked_branch_chord_of_upstream S slits E Q hConj hSquare hTrace
+    PhysicalChord.exists_marked_branch_chord_of_upstream S slits E Q hConj hSquare hTrace
       i p q (half_mem_side _ _ _) (half_mem_side _ _ _) x y false far ht₀ ht₁
       hpFold hqFold F hF hL h₀ h₁ hw hline
   obtain ⟨G, hG, hpoints, hmark⟩ := exists_marked_incoming_axis Q i M hM₀ hM₁
   have ho : G (-(aj * (u : ℝ))) = M (R q.val) := (hpoints u).2
   have hb : G (aj * (unitInterval.symm u : ℝ)) = M z.val := (hpoints _).1
   have αtrace : Q '' range (slits j).path = pantMap l t '' range (cuffParam H j) :=
-    (hTrace j).trans (AC0070PhysicalChord.projected_cuff_image l t j).symm
+    (hTrace j).trans (PhysicalChord.projected_cuff_image l t j).symm
   have hl : (slits j).length = aj := by
     change (slits j).length = H.length (cuffIndex j)
     rw [show H.length (cuffIndex j) = l.val j / 2 from
@@ -168,8 +168,8 @@ theorem separating_test_first_bank_of_upstream {X : GenusTwo} {h : Hyperelliptic
     ring
   dsimp only at hd
   rw [hpdist, cosh_cyclic_seam] at hd
-  exact AC0070PhysicalChordWord.separating_test_7537_of_developed_chord
+  exact PhysicalChordWord.separating_test_7537_of_developed_chord
     (fixed_of_edge_start Fα) Fα Fβ hmeet O A B hlevel (H.length_pos _) (H.length_pos _)
     hr hbo hd.2.1 hd.2.2
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordSeparator
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordSeparator

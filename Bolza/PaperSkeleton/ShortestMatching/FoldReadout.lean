@@ -3,9 +3,9 @@ Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutCenter
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutMarking
-import Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadoutScalar
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutCenter
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutMarking
+import Bolza.PaperSkeleton.ShortestMatching.FoldReadoutScalar
 import Bolza.PaperSkeleton.ShortestMatching.FirstPantLiftTransport
 import Bolza.PaperSkeleton.ShortestMatching.OrderedMarkedDouble
 import Bolza.PaperSkeleton.KYGlobal.SystoleBound
@@ -23,14 +23,14 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadout
+namespace Bolza.PaperSkeleton.ShortestMatching.FoldReadout
 
 open Set Model Theta
 open BersDraft.Hyperelliptic BersDraft.HyperellipticQuotientBasic
-open AC0070FoldReadoutCenter
-open AC0070FoldReadoutMarking (Marking)
-open AC0070FoldReadoutIsometry (isoEquiv)
-open AC0070FoldReadoutScalar (FoldClauses foldClauses_of_developed)
+open FoldReadoutCenter
+open FoldReadoutMarking (Marking)
+open FoldReadoutIsometry (isoEquiv)
+open FoldReadoutScalar (FoldClauses foldClauses_of_developed)
 open KYGlobal.ShortestMatching (level)
 open MatchedPants (Slits slitLengths)
 open Uncrossing (matchingCost)
@@ -75,7 +75,7 @@ private theorem exists_centered_fold_readout {X : GenusTwo} {h : Hyperelliptic X
   by_cases hzero : 0 ≤ p.ratios 0
   · exact ⟨p, rfl, hzero, hratio, hfold, hM⟩
   · refine ⟨p.mirror, rfl, neg_nonneg.mpr (le_of_not_ge hzero), ?_,
-      AC0070FoldReadoutScalar.FoldClauses.mirror p hfold, ?_⟩
+      FoldReadoutScalar.FoldClauses.mirror p hfold, ?_⟩
     · intro i
       change -(1 / 2 : ℝ) ≤ -p.ratios i ∧ -p.ratios i ≤ 1 / 2
       obtain ⟨hlo, hhi⟩ := hratio i
@@ -107,4 +107,4 @@ theorem exists_marked_fold_window (X : GenusTwo) (hlevel : level ≤ lambda1 X.v
   · rw [hp]
     exact hwindow
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070FoldReadout
+end Bolza.PaperSkeleton.ShortestMatching.FoldReadout

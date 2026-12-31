@@ -219,6 +219,25 @@ private theorem source_ritz (b : HilbertBasis ℕ ℝ L) (values : ℕ → ℝ) 
       exact ho ⟨n, hlt⟩)
   exact le_of_mul_le_mul_right (hlow.trans (hform u x.property)) hm
 
+/-- Slot four of the counted weak spectrum on any compact source surface.
+Index zero is the constant mode. -/
+theorem exists_counted_fourth :
+    letI : CompactSpace (Ambient Γ) := e.symm.compactSpace
+    letI := ThinPartUniformizingAction.finite_volume Γ h ha
+    ∃ values : ℕ → ℝ, Monotone values ∧ Filter.Tendsto values Filter.atTop Filter.atTop ∧
+      values 0 = 0 ∧ (∀ n, 0 < values (n + 1)) ∧
+      (∀ t : ℝ, Module.finrank ℝ (Eig t) = {i | values i = t}.ncard) ∧
+      ThinPartFormMinMax.formFourthValue Γ h pr e ep sm hg A = values 4 := by
+  letI : CompactSpace (Ambient Γ) := e.symm.compactSpace
+  letI := ThinPartUniformizingAction.finite_volume Γ h ha
+  obtain ⟨b, values, w, hm, ht, hz, hc, hp, _, hv, hw, hn⟩ :=
+    SpectralTrace.NativeCountedSpectrumSource.exists_source_counted_weak_spectrum
+      Γ h pr e ep sm hg A
+  refine ⟨values, hm, ht, hz, hp, hn, ?_⟩
+  exact source_minmax Γ h pr e ep sm hg A b values w hm hz hv
+    (fun n u => by rw [LocalMaximalitySourceRayleigh.energy_apply, hw, real_inner_smul_left])
+    (zero_slot_orthogonal Γ h pr e ep sm hg (b 0) (b.orthonormal.ne_zero 0) hc)
+
 end Source
 
 attribute [local instance] T3AxialBaseline.sourcePseudoMetric
@@ -310,3 +329,5 @@ set_option pp.fullNames true in
 #print axioms exists_counted_minmax_basis
 
 end Bolza.Ac0060SpectralFourthHeatProof
+
+#print axioms Bolza.Ac0060SpectralFourthHeatProof.exists_counted_fourth

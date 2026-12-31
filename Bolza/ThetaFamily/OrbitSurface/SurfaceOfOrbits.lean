@@ -40,14 +40,13 @@ def orbitBaseMetric (h : LocalDisjoint Γ) : MetricSpace (Ambient Γ) := by
 
 /-- Package the literal quotient with its canonical positive analytic charts
 and the Riemannian metric pulled back from the native upper half-plane. -/
-def surfaceOfOrbits (h : LocalDisjoint Γ) (hpos : ∀ g : Γ, ∃ a : SL(2, ℝ),
-    nativeSL2 a = (g : ℍ ≃ᵢ ℍ)) (K : Set ℍ) (hK : IsCompact K)
-    (hcover : ∀ z, ∃ g : Γ, ∃ u ∈ K, (g : ℍ ≃ᵢ ℍ) u = z) : Surface where
+def surfaceOfCompactOrbits (h : LocalDisjoint Γ) [hcompact : CompactSpace (Ambient Γ)]
+    (hpos : ∀ g : Γ, ∃ a : SL(2, ℝ), nativeSL2 a = (g : ℍ ≃ᵢ ℍ)) : Surface where
   carrier := Ambient Γ
   baseMetric := orbitBaseMetric Γ h
   charts := chartedSpace Γ h
   analytic := analytic_manifold Γ h (groups_analytic Γ)
-  compact := compact_quotient Γ K hK hcover
+  compact := hcompact
   measurable := ThinPartAmbientVolume.measurableSpace Γ
   borelSpace := ThinPartAmbientVolume.borelSpace Γ
   metric := ThinPartAmbientMetric.bundle Γ h (groups_analytic Γ)
@@ -59,5 +58,12 @@ def surfaceOfOrbits (h : LocalDisjoint Γ) (hpos : ∀ g : Γ, ∃ a : SL(2, ℝ
   localDiffeo := ThinPartSmoothSource.projection_local_diffeomorph Γ h
   pullback := ThinPartAmbientMetric.installed_projection_inner Γ h (groups_analytic Γ)
   orientation := hpos
+
+/-- A compact set meeting every orbit supplies compactness of the quotient. -/
+def surfaceOfOrbits (h : LocalDisjoint Γ) (hpos : ∀ g : Γ, ∃ a : SL(2, ℝ),
+    nativeSL2 a = (g : ℍ ≃ᵢ ℍ)) (K : Set ℍ) (hK : IsCompact K)
+    (hcover : ∀ z, ∃ g : Γ, ∃ u ∈ K, (g : ℍ ≃ᵢ ℍ) u = z) : Surface := by
+  letI := compact_quotient Γ K hK hcover
+  exact surfaceOfCompactOrbits Γ h hpos
 
 end Bolza.ThetaFamily.OrbitSurface.SurfaceOfOrbits

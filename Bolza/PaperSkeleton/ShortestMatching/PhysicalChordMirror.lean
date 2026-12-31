@@ -16,7 +16,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
-namespace Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordMirror
+namespace Bolza.PaperSkeleton.ShortestMatching.PhysicalChordMirror
 
 open Set Model Theta
 open scoped UpperHalfPlane
@@ -157,4 +157,4 @@ theorem exists_reflected_marked_double (l : Lengths) (t : Triple) :
       (image_image (project (thetaHyperelliptic l u)) (⇑e) _).symm
     _ = _ := congrArg (image (project (thetaHyperelliptic l u))) hcuff
 
-end Bolza.PaperSkeleton.ShortestMatching.AC0070PhysicalChordMirror
+end Bolza.PaperSkeleton.ShortestMatching.PhysicalChordMirror
