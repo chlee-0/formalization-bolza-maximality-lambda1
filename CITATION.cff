@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this Lean formalization, please cite it using these metadata.
+type: software
+title: Formalization of the Bolza surface’s maximality for the first Laplace eigenvalue among hyperbolic surfaces
+authors:
+  - given-names: Keunyoung
+    family-names: Jeong
+  - given-names: Chul-hee
+    family-names: Lee
+repository-code: https://github.com/chlee-0/formalization-bolza-maximality-lambda1
+license: Apache-2.0

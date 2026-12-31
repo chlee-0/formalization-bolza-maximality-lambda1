@@ -1,0 +1,71 @@
+/-
+Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Keunyoung Jeong, Chul-hee Lee
+-/
+import Bolza.KYBall.KleinResidualLiteralBlocks
+import Bolza.KYBall.KleinResidualIntegerComparison
+
+/-! Weighted degree and exact sign checks for the residual coefficients. -/
+
+namespace Bolza.KYBall.KleinResidualCheckInputs
+
+set_option autoImplicit false
+
+open KleinResidualPolynomialTable (Term q a b)
+open KleinResidualLiteralBlocks
+open KleinResidualIntegerMoments (IntPair eval)
+open KleinResidualIntegerComparison (eval_pos_of_square)
+
+/-- Every moment requested by a product of two checked coefficients
+lies in the moment table through weighted degree 62. -/
+theorem coefficient_degree (t : Term) (ht : t ∈ q ++ a ++ b) :
+    t.1 + 4 * t.2.1 ≤ 31 := by
+  have h : ((qBlocks.flatten ++ aBlocks.flatten ++ bBlocks.flatten).all
+      fun u => decide (u.1 + 4 * u.2.1 ≤ 31)) = true := by
+    decide +kernel
+  rw [q_blocks_eq, a_blocks_eq, b_blocks_eq] at h
+  exact of_decide_eq_true (List.all_eq_true.mp h t ht)
+
+def trialSquared : IntPair :=
+  (925910698486577187225624553778070402154212120078946758842409039079515894166518376104364898079511455189310202846150915009099354204895549965304123003165866156507295106806558720000,
+   -654717733673031515186073303749304685696623308370018553253325241919444872166728379151069684010840906659979122787170896109479148809691719849958189122266189605171747145177190400000)
+
+def rationalLoadSquared : IntPair :=
+  (489767659100582021756843687775404328518031118063536011225705575014540734760228074118712257325062476207192944491854506945223502150829614683980367726876918805813394252941033004089718970957067232167854080000,
+   -346318032955882852967763952792446488590653416846983479428714169078340419724491908940216604511494890168692415345264079599849967494870891614047282811320734852473000654519762459636122628294128921450905600000)
+
+def radicalLoadSquared : IntPair :=
+  (162267114031673392478925112657822754369573863601750172372996970911163684627903847428148441939847131553748240760342064351671153206473300313821893734358420976989843857653507962777925713920000000000000000000,
+   -114740176695367033013400533509780024072895164665263165203229387833690158255263336982777246155817587105272709431168204284468601673449604830564899630998545391116613120730269731766125854720000000000000000000)
+
+def mixedLoad : IntPair :=
+  (-231842310902186097280500754528852577678260674596960033020634603741459741391695745988640385198946792030306842510408427125492364625136056842755301447206110846960678003731159114800528255176586035200000000000,
+   163937270204895626261141448460369541196459311530372244744467918891532605392194322005727961628276777403081324165875700981596228608934237033366766035043987490283623675549749693711869300639563776000000000000)
+
+/-- The expected value against which the independent bilinear check is made. -/
+def exportedGap : IntPair :=
+  (-14700509679835113117592583439919798298013964952691821736299392214027577693751840409718154626704676358119650970509114665340886843348945739109443259415203211146780277427779870443380652226169251169134182400000000000000000000,
+   10394830081509891135555655651252077253905747414715267568999448067991302983510996859882957617981718190156774088538424784619572966027734722451286118144229994624159637649882321769383320352755032910266368000000000000000000000)
+
+theorem exportedGap_pos : 0 < eval exportedGap := by
+  refine eval_pos_of_square exportedGap ?_ ?_ ?_
+  all_goals decide +kernel
+
+/-- The four kernel-checked products suffice for the exported sign check. -/
+theorem gap_checked (get : ℕ → ℕ → IntPair)
+    (hQ : KleinResidualIntegerMoments.bilinear get q q = trialSquared)
+    (hA : KleinResidualIntegerMoments.bilinear get a a = rationalLoadSquared)
+    (hB : KleinResidualIntegerMoments.bilinear get b b = radicalLoadSquared)
+    (hC : KleinResidualIntegerMoments.bilinear get a b = mixedLoad) :
+    0 < eval (KleinResidualIntegerComparison.gap get) := by
+  have h := KleinResidualIntegerComparison.gap_eq_of_products get _ _ _ _ hQ hA hB hC
+  have he : KleinResidualIntegerComparison.gap get = exportedGap := h.trans (by decide +kernel)
+  rw [he]
+  exact exportedGap_pos
+
+end Bolza.KYBall.KleinResidualCheckInputs
+
+#print axioms Bolza.KYBall.KleinResidualCheckInputs.coefficient_degree
+#print axioms Bolza.KYBall.KleinResidualCheckInputs.exportedGap_pos
+#print axioms Bolza.KYBall.KleinResidualCheckInputs.gap_checked

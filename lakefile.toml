@@ -1,0 +1,29 @@
+name = "bolza_maximality"
+version = "0.1.0"
+defaultTargets = ["MainResults", "Bolza"]
+# Permit legacy Lean files to avoid repeated warnings along import paths.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "a7bad5ae42e320dcf36ebf887120108d5239c727"
+
+[[lean_lib]]
+name = "Bolza"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "c7c4564a2d2b8569c6b0b754ab2de02515355909"
+
+[[lean_lib]]
+name = "MainResults"
+
+[[lean_lib]]
+name = "RiemannDynamics"
+srcDir = "vendor/RiemannDynamics"
+
+[[lean_lib]]
+name = "Carleson"
+srcDir = "vendor/carleson"

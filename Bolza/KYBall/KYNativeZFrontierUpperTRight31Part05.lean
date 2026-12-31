@@ -1,0 +1,47 @@
+/-
+Copyright (c) 2026 Keunyoung Jeong and Chul-hee Lee. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Keunyoung Jeong, Chul-hee Lee
+-/
+import Bolza.KYBall.KYNativeZFrontierCell
+
+/-! Upper-arc `jet -1` split tree, root `t+1:3:1`. -/
+
+set_option autoImplicit false
+
+namespace Bolza.KYBall.KYNativeZFrontierUpperTRight31Part05
+
+open S33PsiIntervalArithmetic (Box SplitTree)
+open KYNativeZFrontierPartition (AllLeaves rootBox)
+open KYNativeZFrontierCell (checkCell)
+open KYNativeZFrontierJetCheck (tUpper)
+
+def base : Box := (((rootBox 3 1).half 0 false).half 1 true)
+
+def tree : SplitTree :=
+  (.bisect 1 (.bisect 1 .leaf .leaf) (.bisect 1 .leaf .leaf))
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem leaf_00 : checkCell true true tUpper ((base.half 1 true).half 1 true) = true := by
+  decide +kernel
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem leaf_01 : checkCell true true tUpper ((base.half 1 true).half 1 false) = true := by
+  decide +kernel
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem leaf_02 : checkCell true true tUpper ((base.half 1 false).half 1 true) = true := by
+  decide +kernel
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem leaf_03 : checkCell true true tUpper ((base.half 1 false).half 1 false) = true := by
+  decide +kernel
+
+theorem allLeaves : AllLeaves (fun cell => checkCell true true tUpper cell = true) base tree :=
+  ⟨⟨leaf_00, leaf_01⟩, ⟨leaf_02, leaf_03⟩⟩
+
+end Bolza.KYBall.KYNativeZFrontierUpperTRight31Part05
