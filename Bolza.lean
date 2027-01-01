@@ -4,5 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Keunyoung Jeong, Chul-hee Lee
 -/
 import MainResults
+import Bolza.PaperSkeleton.Model.BolzaSurfaceAttainment
 import Bolza.PaperSkeleton.Model.Spectrum
 import Bolza.PaperSkeleton.Model.Uniformization

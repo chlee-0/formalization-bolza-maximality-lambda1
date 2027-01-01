@@ -31,25 +31,28 @@ $$
 
 ### Statements in Lean
 
-All three statements are in [MainResults.lean](MainResults.lean).
-The Lean surface type is [Model.Surface](Bolza/PaperSkeleton/Model.lean).
-Import `Bolza` to use the theorems.
+The three statements are in [MainResults.lean](MainResults.lean).
+Import `Bolza` to use them.
 
 | Declaration | What it proves |
 | --- | --- |
 | `Bolza.genusTwoMaximality` | Sharp upper bound and equality criterion for surfaces of genus two |
-| `Bolza.allGenusMaximality` | Sharp upper bound and equality criterion for every surface in `Model.Surface` |
-| `Bolza.bolzaEigenvalueBounds` | The numerical enclosure for the Bolza eigenvalue |
+| `Bolza.allGenusMaximality` | Sharp upper bound and equality criterion for every closed hyperbolic surface |
+| `Bolza.bolzaEigenvalueBounds` | The numerical enclosure for the first Bolza eigenvalue |
+
+A `HyperbolicSurface` is a closed, connected, oriented smooth surface with a
+Riemannian metric of constant curvature $-1$, stated with the definitions of
+Mathlib and TauCeti. `lambda1 S` is the smallest positive eigenvalue of
+$-\Delta$ on `S`.
 
 ~~~lean
 import Bolza
 
-open Bolza.PaperSkeleton.Model
+open Bolza
 
-example (X : Surface) :
-    lambda1 X ≤ lambda1 Bolza.bolza ∧
-      (lambda1 X = lambda1 Bolza.bolza ↔ Isometric X Bolza.bolza) :=
-  Bolza.allGenusMaximality X
+example (S : HyperbolicSurface) :
+    lambda1 S ≤ lambda1 bolza ∧ (lambda1 S = lambda1 bolza ↔ Isometric S bolza) :=
+  allGenusMaximality S
 ~~~
 
 ## Axioms and dependencies
