@@ -13,9 +13,8 @@ This prompted us to release our Lean formalization.
 
 ## The maximality theorem
 
-Let $X$ be a closed, connected, orientable hyperbolic surface of
-curvature $-1$ presented as an oriented quotient of the upper
-half-plane, and let $B$ be the Bolza surface. Then
+Let $X$ be a closed, connected, oriented hyperbolic surface of curvature
+$-1$, and let $B$ be the Bolza surface. Then
 
 $$
 \lambda_1(X) \le \lambda_1(B),
